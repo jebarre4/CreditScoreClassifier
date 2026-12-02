@@ -1,0 +1,191 @@
+{
+  "train_months": "January to June",
+  "holdout_months": "July to August",
+  "n_train": 75000,
+  "n_holdout": 25000,
+  "train_accuracy": 0.8911,
+  "holdout_accuracy": 0.713,
+  "holdout_macro_f1": 0.7014,
+  "poor_recall": 0.7292,
+  "poor_to_good": 232,
+  "labels": [
+    "Poor",
+    "Standard",
+    "Good"
+  ],
+  "confusion_matrix": [
+    [
+      5262,
+      1722,
+      232
+    ],
+    [
+      2069,
+      9400,
+      1491
+    ],
+    [
+      46,
+      1615,
+      3163
+    ]
+  ],
+  "importance": {
+    "Credit_Mix": 0.1680296150450705,
+    "Outstanding_Debt": 0.13524917254163396,
+    "Interest_Rate": 0.09995370985105331,
+    "Delay_from_due_date": 0.058984160481221966,
+    "Changed_Credit_Limit": 0.05134277921154713,
+    "Credit_History_Age_Months": 0.0470215063365617,
+    "Num_Credit_Card": 0.04474775255286668,
+    "Num_Credit_Inquiries": 0.04031467916706753,
+    "Payment_of_Min_Amount": 0.034074868390729984,
+    "Total_EMI_per_month": 0.0330043669036379,
+    "Annual_Income": 0.03164491990633263,
+    "Monthly_Inhand_Salary": 0.030540232629547293,
+    "Num_of_Loan": 0.029709204353827737,
+    "Num_of_Delayed_Payment": 0.028318212114340276,
+    "Num_Bank_Accounts": 0.0253204592330264,
+    "Age": 0.02458981658626741,
+    "Monthly_Balance": 0.024332391038065403,
+    "Occupation": 0.023505876493652992,
+    "Amount_invested_monthly": 0.02191834940728151,
+    "Credit_Utilization_Ratio": 0.019404901272302037,
+    "Month_Num": 0.0179635671428055,
+    "Payment_Behaviour": 0.01002945934115998
+  },
+  "params": {
+    "n_estimators": 100,
+    "max_depth": 24,
+    "min_samples_leaf": 5
+  },
+  "numeric_stats": {
+    "Age": {
+      "min": 14.0,
+      "max": 55.0,
+      "median": 33.0
+    },
+    "Annual_Income": {
+      "min": 7534.161700000001,
+      "max": 166891.76119999992,
+      "median": 36999.705
+    },
+    "Monthly_Inhand_Salary": {
+      "min": 531.8670916666666,
+      "max": 13867.818066666661,
+      "median": 3092.27
+    },
+    "Num_Bank_Accounts": {
+      "min": 0.0,
+      "max": 10.0,
+      "median": 5.0
+    },
+    "Num_Credit_Card": {
+      "min": 1.0,
+      "max": 10.0,
+      "median": 5.0
+    },
+    "Interest_Rate": {
+      "min": 1.0,
+      "max": 34.0,
+      "median": 13.0
+    },
+    "Num_of_Loan": {
+      "min": 0.0,
+      "max": 9.0,
+      "median": 3.0
+    },
+    "Delay_from_due_date": {
+      "min": 0.0,
+      "max": 61.0,
+      "median": 18.0
+    },
+    "Num_of_Delayed_Payment": {
+      "min": 0.0,
+      "max": 25.0,
+      "median": 14.0
+    },
+    "Changed_Credit_Limit": {
+      "min": -1.4800000000000004,
+      "max": 28.81,
+      "median": 9.4
+    },
+    "Num_Credit_Inquiries": {
+      "min": 0.0,
+      "max": 15.0,
+      "median": 5.0
+    },
+    "Outstanding_Debt": {
+      "min": 27.625600000000002,
+      "max": 4806.966899999997,
+      "median": 1166.155
+    },
+    "Credit_Utilization_Ratio": {
+      "min": 22.740858669774557,
+      "max": 42.45096514657216,
+      "median": 32.30578367171092
+    },
+    "Credit_History_Age_Months": {
+      "min": 17.0,
+      "max": 396.0,
+      "median": 219.0
+    },
+    "Total_EMI_per_month": {
+      "min": 0.0,
+      "max": 590.5575368855424,
+      "median": 66.42616279579548
+    },
+    "Amount_invested_monthly": {
+      "min": 17.080789842211217,
+      "max": 978.9003658205853,
+      "median": 129.36183853035232
+    },
+    "Monthly_Balance": {
+      "min": 68.85792890136689,
+      "max": 1139.1186285156355,
+      "median": 337.27098458664
+    },
+    "Month_Num": {
+      "min": 1.0,
+      "max": 8.0,
+      "median": 4.5
+    }
+  },
+  "categories": {
+    "Occupation": [
+      "Accountant",
+      "Architect",
+      "Developer",
+      "Doctor",
+      "Engineer",
+      "Entrepreneur",
+      "Journalist",
+      "Lawyer",
+      "Manager",
+      "Mechanic",
+      "Media_Manager",
+      "Musician",
+      "Scientist",
+      "Teacher",
+      "Writer"
+    ],
+    "Credit_Mix": [
+      "Bad",
+      "Good",
+      "Standard"
+    ],
+    "Payment_of_Min_Amount": [
+      "NM",
+      "No",
+      "Yes"
+    ],
+    "Payment_Behaviour": [
+      "High_spent_Large_value_payments",
+      "High_spent_Medium_value_payments",
+      "High_spent_Small_value_payments",
+      "Low_spent_Large_value_payments",
+      "Low_spent_Medium_value_payments",
+      "Low_spent_Small_value_payments"
+    ]
+  }
+}

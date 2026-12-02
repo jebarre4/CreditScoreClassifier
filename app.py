@@ -79,9 +79,9 @@ st.markdown("""<div class="hero"><h1>Credit Score Classifier</h1>
 Poor, Standard or Good to support (not replace) lending decisions.</p></div>""", unsafe_allow_html=True)
 
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("Holdout accuracy (Jul–Aug)", f"{card['holdout_accuracy']:.1%}")
-m2.metric("Macro F1", f"{card['holdout_macro_f1']:.3f}")
-m3.metric("Poor recall", f"{card['poor_recall']:.1%}")
+m1.metric("Holdout accuracy (Jul–Aug)", f"{card['holdout_accuracy']:.2%}")
+m2.metric("Macro F1", f"{card['holdout_macro_f1']:.4f}")
+m3.metric("Poor recall", f"{card['poor_recall']:.2%}")
 m4.metric("Training accuracy (Jan–Jun)", f"{card['train_accuracy']:.1%}")
 
 tab1, tab2, tab3 = st.tabs(["Score a customer", "Score a batch", "Model card"])
@@ -142,7 +142,6 @@ with tab1:
                       "Monthly_Balance": num("Monthly_Balance", "Monthly balance ($)", 10.0, "%.2f"),
                       "Age": num("Age", "Age", 1.0, "%.0f"),
                       "Occupation": cat("Occupation", "Occupation")})
-        v["Month_Num"] = 8  # score as the most recent labeled month
         go = st.form_submit_button("Predict credit score", type="primary", width="stretch")
 
     res = score(pd.DataFrame([v])).iloc[0]
@@ -235,8 +234,8 @@ with tab3:
 * **Data:** Kaggle *Credit score classification* (100,000 monthly records, 12,500 customers, January–August).
 * **Cleaning:** placeholder symbols and impossible values repaired from each customer's own history; credit history converted to months; IDs, names and SSNs excluded from features.
 * **Split by time:** trained on {card['train_months']} ({card['n_train']:,} rows), tested on {card['holdout_months']} ({card['n_holdout']:,} rows) so the model is always judged on future months.
-* **Model:** random forest, {card['params']['n_estimators']} trees, max depth {card['params']['max_depth']}, min {card['params']['min_samples_leaf']} records per leaf.
-* **Decision rule:** predicted Poor → underwriter; any customer with P(Poor) ≥ {REVIEW_THRESHOLD:.0%} → manual review. On the holdout this catches about 80% of Poor customers instead of 73%.
+* **Model:** tuned random forest (same settings as the team notebook), {card['params']['n_estimators']} trees, max depth {card['params']['max_depth']}, min {card['params']['min_samples_leaf']} records per leaf.
+* **Decision rule:** predicted Poor → underwriter; any customer with P(Poor) ≥ {REVIEW_THRESHOLD:.0%} → manual review. On the holdout this catches about 80% of Poor customers instead of 74%.
 """)
     st.subheader("Responsible use")
     st.markdown("""

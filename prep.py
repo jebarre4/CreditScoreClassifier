@@ -17,7 +17,7 @@ NUMERIC_FEATURES = [
     "Num_Credit_Card", "Interest_Rate", "Num_of_Loan", "Delay_from_due_date",
     "Num_of_Delayed_Payment", "Changed_Credit_Limit", "Num_Credit_Inquiries",
     "Outstanding_Debt", "Credit_Utilization_Ratio", "Credit_History_Age_Months",
-    "Total_EMI_per_month", "Amount_invested_monthly", "Monthly_Balance", "Month_Num",
+    "Total_EMI_per_month", "Amount_invested_monthly", "Monthly_Balance",
 ]
 CATEGORICAL_FEATURES = ["Occupation", "Credit_Mix", "Payment_of_Min_Amount", "Payment_Behaviour"]
 FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
@@ -90,5 +90,5 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     for c in CATEGORICAL_FEATURES:
         df[c] = df[c].fillna(g[c].transform(_mode)).fillna(df[c].mode().iloc[0])
 
-    keep = ["ID", "Customer_ID", "Month"] + FEATURES + ([TARGET] if TARGET in df else [])
+    keep = ["ID", "Customer_ID", "Month", "Month_Num"] + FEATURES + ([TARGET] if TARGET in df else [])
     return df[keep]

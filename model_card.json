@@ -3,11 +3,11 @@
   "holdout_months": "July to August",
   "n_train": 75000,
   "n_holdout": 25000,
-  "train_accuracy": 0.8911,
-  "holdout_accuracy": 0.713,
-  "holdout_macro_f1": 0.7014,
-  "poor_recall": 0.7292,
-  "poor_to_good": 232,
+  "train_accuracy": 0.8857,
+  "holdout_accuracy": 0.7123,
+  "holdout_macro_f1": 0.7015,
+  "poor_recall": 0.7385,
+  "poor_to_good": 200,
   "labels": [
     "Poor",
     "Standard",
@@ -15,47 +15,46 @@
   ],
   "confusion_matrix": [
     [
-      5262,
-      1722,
-      232
+      5329,
+      1687,
+      200
     ],
     [
-      2069,
-      9400,
-      1491
+      2149,
+      9321,
+      1490
     ],
     [
-      46,
-      1615,
-      3163
+      37,
+      1630,
+      3157
     ]
   ],
   "importance": {
-    "Credit_Mix": 0.1680296150450705,
-    "Outstanding_Debt": 0.13524917254163396,
-    "Interest_Rate": 0.09995370985105331,
-    "Delay_from_due_date": 0.058984160481221966,
-    "Changed_Credit_Limit": 0.05134277921154713,
-    "Credit_History_Age_Months": 0.0470215063365617,
-    "Num_Credit_Card": 0.04474775255286668,
-    "Num_Credit_Inquiries": 0.04031467916706753,
-    "Payment_of_Min_Amount": 0.034074868390729984,
-    "Total_EMI_per_month": 0.0330043669036379,
-    "Annual_Income": 0.03164491990633263,
-    "Monthly_Inhand_Salary": 0.030540232629547293,
-    "Num_of_Loan": 0.029709204353827737,
-    "Num_of_Delayed_Payment": 0.028318212114340276,
-    "Num_Bank_Accounts": 0.0253204592330264,
-    "Age": 0.02458981658626741,
-    "Monthly_Balance": 0.024332391038065403,
-    "Occupation": 0.023505876493652992,
-    "Amount_invested_monthly": 0.02191834940728151,
-    "Credit_Utilization_Ratio": 0.019404901272302037,
-    "Month_Num": 0.0179635671428055,
-    "Payment_Behaviour": 0.01002945934115998
+    "Credit_Mix": 0.18311371426530648,
+    "Outstanding_Debt": 0.12583633643057768,
+    "Interest_Rate": 0.09792995218721659,
+    "Delay_from_due_date": 0.05750927253709246,
+    "Changed_Credit_Limit": 0.054701201396108706,
+    "Num_Credit_Inquiries": 0.051385799925433163,
+    "Num_Credit_Card": 0.046921686100152495,
+    "Credit_History_Age_Months": 0.04336007802276931,
+    "Annual_Income": 0.03300383180088639,
+    "Total_EMI_per_month": 0.03237574531497825,
+    "Payment_of_Min_Amount": 0.032143898339924544,
+    "Monthly_Inhand_Salary": 0.03159328027953736,
+    "Num_of_Delayed_Payment": 0.029717640666980676,
+    "Num_Bank_Accounts": 0.02898302412846144,
+    "Occupation": 0.025787559570917985,
+    "Age": 0.025318218194203428,
+    "Num_of_Loan": 0.023987551497486558,
+    "Monthly_Balance": 0.023922776892971398,
+    "Amount_invested_monthly": 0.02267590623251137,
+    "Credit_Utilization_Ratio": 0.020010192344144966,
+    "Payment_Behaviour": 0.009722333872338892
   },
   "params": {
-    "n_estimators": 100,
+    "n_estimators": 150,
     "max_depth": 24,
     "min_samples_leaf": 5
   },
@@ -144,11 +143,6 @@
       "min": 68.85792890136689,
       "max": 1139.1186285156355,
       "median": 337.27098458664
-    },
-    "Month_Num": {
-      "min": 1.0,
-      "max": 8.0,
-      "median": 4.5
     }
   },
   "categories": {

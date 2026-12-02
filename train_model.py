@@ -13,7 +13,8 @@ from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from prep import CATEGORICAL_FEATURES, FEATURES, NUMERIC_FEATURES, TARGET, clean
 
@@ -26,11 +27,13 @@ df = clean(raw)
 train = df[df["Month_Num"] <= 6]
 test = df[df["Month_Num"] >= 7]
 
+# same pipeline and settings as the team notebook (tuned random forest, depth 24)
 model = Pipeline([
-    ("prep", ColumnTransformer(
-        [("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES)],
-        remainder="passthrough")),
-    ("rf", RandomForestClassifier(n_estimators=100, max_depth=24, min_samples_leaf=5,
+    ("prep", ColumnTransformer([
+        ("numeric", Pipeline([("fill_missing", SimpleImputer(strategy="median")),
+                              ("scale", StandardScaler())]), NUMERIC_FEATURES),
+        ("categorical", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES)])),
+    ("rf", RandomForestClassifier(n_estimators=150, max_depth=24, min_samples_leaf=5,
                                   random_state=42, n_jobs=-1)),
 ])
 model.fit(train[FEATURES], train[TARGET])
@@ -63,13 +66,13 @@ card = {
     "labels": LABELS,
     "confusion_matrix": cm.tolist(),
     "importance": dict(sorted(rolled.items(), key=lambda kv: -kv[1])),
-    "params": {"n_estimators": 100, "max_depth": 24, "min_samples_leaf": 5},
+    "params": {"n_estimators": 150, "max_depth": 24, "min_samples_leaf": 5},
     "numeric_stats": {c: {"min": float(df[c].quantile(0.01)), "max": float(df[c].quantile(0.99)),
                           "median": float(df[c].median())} for c in NUMERIC_FEATURES},
     "categories": {c: sorted(df[c].unique().tolist()) for c in CATEGORICAL_FEATURES},
 }
 
-joblib.dump(model, "model.joblib", compress=3)
+joblib.dump(model, "model.joblib", compress=("xz", 9))  # keeps the file under GitHub's 25 MB upload limit
 json.dump(card, open("model_card.json", "w"), indent=2)
 
 # a small slice of the July to August holdout (never seen in training) for the demo
